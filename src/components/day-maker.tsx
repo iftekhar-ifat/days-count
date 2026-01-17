@@ -1,4 +1,3 @@
-"use client";
 import {
   Tooltip,
   TooltipContent,
@@ -38,8 +37,8 @@ export default function DayMarker({
                 isToday
                   ? "bg-emerald-500 shadow-lg shadow-emerald-500/50 scale-125 animate-pulse"
                   : isCompleted
-                  ? "bg-rose-500 hover:bg-rose-500/80"
-                  : "bg-muted-foreground/20 hover:bg-muted-foreground/30"
+                    ? "bg-rose-500 hover:bg-rose-500/80"
+                    : "bg-muted-foreground/20 hover:bg-muted-foreground/30"
               }
               ${!isToday ? "hover:scale-110" : ""}
             `}

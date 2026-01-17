@@ -1,5 +1,3 @@
-"use client";
-
 import DateTime from "@/components/date-time";
 import DayMarker from "@/components/day-maker";
 import Progress from "@/components/progress";
@@ -12,7 +10,8 @@ interface DayMarkerProps {
   date: Date;
 }
 
-export default function Home() {
+export default function App() {
+  // THIS HAS A BUG - MEMOISATION DOES NOT RE-RENDER FOR NEW DATE
   const { dayMarkers, daysRemaining, progressPercentage } = useMemo(() => {
     const now = new Date();
     const year = now.getFullYear();
@@ -52,7 +51,7 @@ export default function Home() {
   }, []); // Empty dependency array - only calculate once on mount
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-8 font-mono pt-32 sm:pt-8">
+    <main className="min-h-screen flex flex-col items-center justify-center p-4 font-mono pt-32">
       <div className="absolute top-8 left-4 sm:left-8">
         <DateTime />
       </div>
@@ -64,15 +63,15 @@ export default function Home() {
         </div>
 
         {/* HUD Display */}
-        <div className="flex justify-between w-full max-w-md text-xs text-muted-foreground tracking-wider">
+        <div className="flex justify-between w-full max-w-md text-sm text-muted-foreground tracking-wider">
           <div className="flex flex-col gap-1">
-            <span className="text-foreground/60">YEAR</span>
+            <span className="text-muted-foreground">YEAR</span>
             <span className="text-foreground font-semibold">
               {new Date().getFullYear()}
             </span>
           </div>
           <div className="flex flex-col gap-1 text-right">
-            <span className="text-foreground/60">REMAINING</span>
+            <span className="text-muted-foreground">REMAINING</span>
             <span className="text-foreground font-semibold">
               {daysRemaining} days
             </span>

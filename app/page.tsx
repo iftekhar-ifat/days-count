@@ -1,65 +1,85 @@
-import Image from "next/image";
+"use client";
+
+import DateTime from "@/components/date-time";
+import DayMarker from "@/components/day-maker";
+import Progress from "@/components/progress";
+import { useMemo } from "react";
+
+interface DayMarkerProps {
+  dayNumber: number;
+  isCompleted: boolean;
+  isToday: boolean;
+  date: Date;
+}
 
 export default function Home() {
+  const { dayMarkers, daysRemaining, progressPercentage } = useMemo(() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const startOfYear = new Date(year, 0, 1);
+    const endOfYear = new Date(year, 11, 31);
+
+    const timeSinceStartOfYear = now.getTime() - startOfYear.getTime();
+    const dayNumber =
+      Math.floor(timeSinceStartOfYear / (1000 * 60 * 60 * 24)) + 1;
+    const totalDaysInYear =
+      Math.floor(
+        (endOfYear.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24),
+      ) + 1;
+
+    const markers: DayMarkerProps[] = [];
+    for (let i = 1; i <= totalDaysInYear; i++) {
+      const date = new Date(
+        startOfYear.getTime() + (i - 1) * 24 * 60 * 60 * 1000,
+      );
+      markers.push({
+        dayNumber: i,
+        isCompleted: i < dayNumber,
+        isToday: i === dayNumber,
+        date: date,
+      });
+    }
+
+    const completed = markers.filter((m) => m.isCompleted || m.isToday).length;
+    const percentage = (completed / markers.length) * 100;
+
+    return {
+      dayMarkers: markers,
+      daysRemaining: totalDaysInYear - dayNumber,
+      completedDays: completed,
+      progressPercentage: percentage,
+    };
+  }, []); // Empty dependency array - only calculate once on mount
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-8 font-mono pt-32 sm:pt-8">
+      <div className="absolute top-8 left-4 sm:left-8">
+        <DateTime />
+      </div>
+      <div className="flex flex-col items-center gap-8 sm:gap-12 w-full max-w-4xl">
+        <div className="w-full grid gap-2 sm:gap-3 md:gap-4 p-4 sm:p-6 md:p-8 border grid-cols-10 sm:grid-cols-20 md:grid-cols-25 lg:grid-cols-25 xl:grid-cols-30">
+          {dayMarkers.map((marker) => (
+            <DayMarker key={marker.dayNumber} {...marker} />
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* HUD Display */}
+        <div className="flex justify-between w-full max-w-md text-xs text-muted-foreground tracking-wider">
+          <div className="flex flex-col gap-1">
+            <span className="text-foreground/60">YEAR</span>
+            <span className="text-foreground font-semibold">
+              {new Date().getFullYear()}
+            </span>
+          </div>
+          <div className="flex flex-col gap-1 text-right">
+            <span className="text-foreground/60">REMAINING</span>
+            <span className="text-foreground font-semibold">
+              {daysRemaining} days
+            </span>
+          </div>
         </div>
-      </main>
-    </div>
+        <Progress percentage={progressPercentage} />
+      </div>
+    </main>
   );
 }

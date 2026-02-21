@@ -2,13 +2,13 @@
 
 A Chrome new tab extension that visualizes the progress of the current year as a grid of days.
 
-![Days Count](https://img.shields.io/badge/version-1.0-blue)
+![Days Count](/example.png)
 
 ## Features
 
-- Visual grid showing all 365/366 days of the year
-- **Rose-colored dots** - days that have passed
-- **Pulsing emerald dot** - today
+- Visual grid showing all days of the year
+- **Red-colored dots** - days that have passed
+- **Pulsing green dot** - today
 - **Gray dots** - future days remaining
 - Progress bar showing percentage complete
 - Live clock display
@@ -18,6 +18,7 @@ A Chrome new tab extension that visualizes the progress of the current year as a
 ### As a Chrome Extension
 
 1. Build the project:
+
    ```bash
    npm run build
    ```
@@ -36,10 +37,3 @@ A Chrome new tab extension that visualizes the progress of the current year as a
 npm install
 npm run dev
 ```
-
-## Tech Stack
-
-- React + TypeScript
-- Vite
-- Tailwind CSS
-- shadcn/ui

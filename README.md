@@ -15,25 +15,20 @@ A Chrome new tab extension that visualizes the progress of the current year as a
 
 ## Installation
 
-### As a Chrome Extension
+### Quick Install
 
-1. Build the project:
+1. Download the `days-count.zip` file from the latest release
+2. Extract the zip file
+3. Open Chrome and navigate to `chrome://extensions/`
+4. Enable **Developer mode** (toggle in the top right)
+5. Click **Load unpacked** and select the extracted `days-count` folder
+6. Open a new tab to see your year progress!
 
-   ```bash
-   npm run build
-   ```
-
-2. Open Chrome and navigate to `chrome://extensions/`
-
-3. Enable **Developer mode** (toggle in the top right)
-
-4. Click **Load unpacked** and select the `dist/` folder
-
-5. Open a new tab to see your year progress!
-
-### Development
+### Build from Source
 
 ```bash
 npm install
-npm run dev
+npm run build
 ```
+
+Then load the `days-count/` folder as an unpacked extension.

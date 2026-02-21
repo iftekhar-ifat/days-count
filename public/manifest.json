@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Days Count",
+  "version": "1.0",
+  "description": "A year progress visualization - see how many days have passed this year",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "icons": {
+    "16": "logo.svg",
+    "48": "logo.svg",
+    "128": "logo.svg"
+  }
+}

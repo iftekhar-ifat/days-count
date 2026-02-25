@@ -23,6 +23,10 @@ A Chrome new tab extension that visualizes the progress of the current year as a
 4. Enable **Developer mode** (toggle in the top right)
 5. Click **Load unpacked** and select the extracted `days-count` folder
 6. Open a new tab to see your year progress!
+7. Remove Chrome Footer (If Visible)  
+   If you see a footer at the bottom of the new tab page where “days count” is written, follow these steps:
+   - Click **Customize** in the bottom-right corner
+   - Turn off the **Footer** option
 
 ### Build from Source
 

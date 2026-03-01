@@ -31,8 +31,8 @@ A Chrome new tab extension that visualizes the progress of the current year as a
 ### Build from Source
 
 ```bash
-npm install
-npm run build
+pnpm install
+pnpm run build
 ```
 
 Then load the `days-count/` folder as an unpacked extension.

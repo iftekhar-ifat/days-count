@@ -8,8 +8,8 @@ export default function DateTime() {
     const updateTime = () => {
       const now = new Date();
       const dateStr = now.toLocaleDateString("en-US", {
-        weekday: "short",
-        month: "short",
+        weekday: "long",
+        month: "long",
         day: "numeric",
       });
       const timeStr = now.toLocaleTimeString("en-US", {
@@ -21,21 +21,36 @@ export default function DateTime() {
       setDate(dateStr);
     };
 
-    updateTime();
-    const interval = setInterval(updateTime, 60000);
+    // Tick on each minute boundary rather than every 60s from page load,
+    // otherwise the clock can lag the real time by up to a minute.
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      updateTime();
+      const now = new Date();
+      const msUntilNextMinute =
+        60_000 - (now.getSeconds() * 1000 + now.getMilliseconds());
+      clearTimeout(timer);
+      timer = setTimeout(tick, msUntilNextMinute);
+    };
 
-    return () => clearInterval(interval);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") tick();
+    };
+
+    tick();
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, []);
 
   return (
-    <div className="text-xs text-muted-foreground tracking-wider">
-      <div className="flex flex-col gap-1 text-left">
-        <span className="text-muted-foreground">TIME</span>
-        <span className="text-2xl font-semibold text-foreground">
-          {time || "—"}
-        </span>
-        <span className="text-xs text-muted-foreground">{date || "—"}</span>
-      </div>
+    <div className="flex flex-col gap-1 tracking-wider">
+      <span className="text-3xl sm:text-4xl font-semibold text-foreground tabular-nums">
+        {time || "—"}
+      </span>
+      <span className="text-sm sm:text-base text-muted-foreground">{date || "—"}</span>
     </div>
   );
 }

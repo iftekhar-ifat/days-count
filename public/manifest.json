@@ -1,14 +1,15 @@
 {
   "manifest_version": 3,
   "name": "Days Count",
-  "version": "1.0",
-  "description": "A year progress visualization - see how many days have passed this year",
+  "version": "1.0.0",
+  "description": "See your year as a grid of days: how many are gone and how many are left, every time you open a new tab.",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
   "icons": {
-    "16": "logo.svg",
-    "48": "logo.svg",
-    "128": "logo.svg"
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
   }
 }
